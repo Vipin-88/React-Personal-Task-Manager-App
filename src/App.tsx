@@ -4,7 +4,7 @@ function App() {
 
   return (
     <>
-      <div>
+      <div className="font-bold">
         React Personal Task Manager Web App
       </div>
     </>
