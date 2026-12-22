@@ -7,9 +7,13 @@ export function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [submit, setSubmit] = useState(false);
 
     const loginSubmit = (event: React.FormEvent) => {
         event.preventDefault();
+        setSubmit(true);
+
+        if(!email.trim() || !password.trim()) return;
         console.log("email =>", email);
         console.log("password =>", password);
     }
@@ -33,12 +37,14 @@ export function Login() {
                             Email address
                         </label>
                         <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" id="userEmail" autoComplete="username" placeholder="you@example.com" className={inputClass} />
+                        {!email.trim() && submit && <p className="text-red-500">Email is required</p>}
                     </div>
                     <div>
                         <label htmlFor="userPassword" className="mb-2 block w-fit cursor-pointer text-sm font-semibold text-slate-800">
                             Password
                         </label>
                         <input value={password} onChange={(e) => setPassword(e.target.value)} type="password" id="userPassword" autoComplete="current-password" placeholder="Enter your password" className={inputClass} />
+                        {!password.trim() && submit && <p className="text-red-500">Password is required</p>}
                     </div>
                     <button type="submit" className="mt-2 w-full cursor-pointer rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white shadow-sm enabled:hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-600 enabled:active:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition motion-safe:enabled:active:scale-[0.99]" >
                         Log in
