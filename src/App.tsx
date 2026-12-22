@@ -1,13 +1,10 @@
-import './App.css'
+
+import { AppRoutes } from './routes/AppRoutes';
 
 function App() {
 
   return (
-    <>
-      <div className="font-bold">
-        React Personal Task Manager Web App
-      </div>
-    </>
+      <AppRoutes/>
   )
 }
 
