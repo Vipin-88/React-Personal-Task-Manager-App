@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { useMutation } from "@tanstack/react-query";
+import loginUser from "../api/authApi";
 
 
 const inputClass = 'w-full cursor-text rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100 motion-safe:transition-colors'
 
 export function Login() {
 
-    const [email, setEmail] = useState("");
+    const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [submit, setSubmit] = useState(false);
 
@@ -13,10 +15,15 @@ export function Login() {
         event.preventDefault();
         setSubmit(true);
 
-        if(!email.trim() || !password.trim()) return;
-        console.log("email =>", email);
+        if (!username.trim() || !password.trim()) return;
+        console.log("username =>", username);
         console.log("password =>", password);
+        loginSave.mutate({ username: username, password: password });
     }
+
+    const loginSave = useMutation({
+        mutationFn: loginUser
+    })
 
     return (
         <main className="grid min-h-dvh place-items-center bg-linear-to-br from-indigo-100 via-slate-50 to-teal-50 px-4 py-10">
@@ -33,11 +40,11 @@ export function Login() {
 
                 <form onSubmit={loginSubmit} className="mt-8 space-y-5">
                     <div>
-                        <label htmlFor="userEmail" className="mb-2 block w-fit cursor-pointer text-sm font-semibold text-slate-800">
-                            Email address
+                        <label htmlFor="userName" className="mb-2 block w-fit cursor-pointer text-sm font-semibold text-slate-800">
+                            UserName
                         </label>
-                        <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" id="userEmail" autoComplete="username" placeholder="you@example.com" className={inputClass} />
-                        {!email.trim() && submit && <p className="text-red-500">Email is required</p>}
+                        <input value={username} onChange={(e) => setUsername(e.target.value)} type="text" id="userName" autoComplete="username" placeholder="you@example.com" className={inputClass} />
+                        {!username.trim() && submit && <p className="text-red-500">username is required</p>}
                     </div>
                     <div>
                         <label htmlFor="userPassword" className="mb-2 block w-fit cursor-pointer text-sm font-semibold text-slate-800">
