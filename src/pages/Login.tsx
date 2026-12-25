@@ -43,7 +43,7 @@ export function Login() {
                         <label htmlFor="userName" className="mb-2 block w-fit cursor-pointer text-sm font-semibold text-slate-800">
                             UserName
                         </label>
-                        <input value={username} onChange={(e) => setUsername(e.target.value)} type="text" id="userName" autoComplete="username" placeholder="you@example.com" className={inputClass} />
+                        <input value={username} onChange={(e) => setUsername(e.target.value)} type="text" id="userName" autoComplete="username" placeholder="Enter your username" className={inputClass} />
                         {!username.trim() && submit && <p className="text-red-500">username is required</p>}
                     </div>
                     <div>
