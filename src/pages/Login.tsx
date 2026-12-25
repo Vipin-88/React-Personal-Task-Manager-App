@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useMutation } from "@tanstack/react-query";
-import loginUser from "../api/authApi";
+import toast from 'react-hot-toast';
 
 
 const inputClass = 'w-full cursor-text rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100 motion-safe:transition-colors'
@@ -22,7 +22,13 @@ export function Login() {
     }
 
     const loginSave = useMutation({
-        mutationFn: loginUser
+        mutationFn: loginUser,
+        onSuccess: data => {
+            toast.success(data?.firstName + " Welcome back!");
+        },
+        onError: error => {
+            toast.error(error?.message || "Unable to login");
+        }
     })
 
     return (
