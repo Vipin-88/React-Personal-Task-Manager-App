@@ -16,5 +16,6 @@ store.subscribe(() => {
     if (previousMasterData !== masterData) {
         storage.set(masterData);
         previousMasterData = masterData;
+        console.log("masterData =>", masterData);
     }
 });

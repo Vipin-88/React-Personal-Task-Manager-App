@@ -10,8 +10,7 @@ const masterDataSlice = createSlice({
     initialState,
     reducers: {
         setMasterData: (state, action) => {
-            const { key, value } = action.payload;
-            state[key] = value;
+            Object.assign(state, action.payload);
         }
     }
 })
