@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useMutation } from "@tanstack/react-query";
 import toast from 'react-hot-toast';
 import { apiRequest } from '../api/axiosInstance';
-
+import loader from "../utils/loader";
 
 const inputClass = 'w-full cursor-text rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100 motion-safe:transition-colors'
 
@@ -18,6 +18,7 @@ export function Login() {
         if (!username.trim() || !password.trim()) return;
         console.log("username =>", username);
         console.log("password =>", password);
+        loader.start();
         const payload = { username, password };
         loginSave.mutate(payload);
     }
@@ -31,6 +32,9 @@ export function Login() {
         },
         onError: error => {
             toast.error(error?.message || "Unable to login");
+        },
+        onSettled: () => {
+            loader.stop();
         }
     })
 
