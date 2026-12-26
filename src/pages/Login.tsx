@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import toast from 'react-hot-toast';
 import { apiRequest } from '../api/axiosInstance';
 import loader from "../utils/loader";
+import storage from '../utils/storage';
 
 const inputClass = 'w-full cursor-text rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100 motion-safe:transition-colors'
 
@@ -28,6 +29,7 @@ export function Login() {
             body: payload
         }),
         onSuccess: data => {
+
             toast.success(data?.firstName + " Welcome back!");
         },
         onError: error => {
