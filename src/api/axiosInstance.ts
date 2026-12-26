@@ -26,6 +26,16 @@ const axiosInstance = axios.create({
     timeout: 10000,
 })
 
+axiosInstance.interceptors.response.use(response => response,
+    error => {
+        if (axios.isAxiosError(error)) {
+            error.message = error.response?.data?.message || error.message;
+        }
+
+        return Promise.reject(error);
+    }
+)
+
 export default axiosInstance;
 
 export { apiRequest };

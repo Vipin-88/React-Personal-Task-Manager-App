@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useMutation } from "@tanstack/react-query";
 import toast from 'react-hot-toast';
+import { apiRequest } from '../api/axiosInstance';
 
 
 const inputClass = 'w-full cursor-text rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-950 placeholder:text-slate-400 hover:border-slate-400 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-100 motion-safe:transition-colors'
@@ -14,15 +15,17 @@ export function Login() {
     const loginSubmit = (event: React.FormEvent) => {
         event.preventDefault();
         setSubmit(true);
-
         if (!username.trim() || !password.trim()) return;
         console.log("username =>", username);
         console.log("password =>", password);
-        loginSave.mutate({ username: username, password: password });
+        const payload = { username, password };
+        loginSave.mutate(payload);
     }
 
     const loginSave = useMutation({
-        mutationFn: loginUser,
+        mutationFn: (payload: { username: string; password: string }) => apiRequest("login", {
+            body: payload
+        }),
         onSuccess: data => {
             toast.success(data?.firstName + " Welcome back!");
         },
