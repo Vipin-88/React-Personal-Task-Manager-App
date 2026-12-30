@@ -19,3 +19,5 @@ store.subscribe(() => {
         console.log("masterData =>", masterData);
     }
 });
+
+export type RootState = ReturnType<typeof store.getState>;
